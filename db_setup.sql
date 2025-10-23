@@ -1,0 +1,58 @@
+-- Create the database if it doesn't exist
+CREATE DATABASE IF NOT EXISTS fms;
+USE fms;
+
+-- 1. Table for Cases
+CREATE TABLE IF NOT EXISTS `cas_e` (
+  `CaseID` VARCHAR(50) NOT NULL PRIMARY KEY,
+  `CaseName` VARCHAR(255) DEFAULT NULL,
+  `LeadInvestigator` VARCHAR(255) DEFAULT NULL,
+  `Status` VARCHAR(50) DEFAULT NULL,
+  `DateOpened` DATE DEFAULT NULL,
+  `DateClosed` DATE DEFAULT NULL
+);
+
+-- 2. Table for Evidence
+CREATE TABLE IF NOT EXISTS `Evidence` (
+  `EvidenceID` VARCHAR(50) NOT NULL PRIMARY KEY,
+  `CaseID` VARCHAR(50) DEFAULT NULL,
+  `DateCollected` DATE DEFAULT NULL,
+  `CollectedBy` VARCHAR(255) DEFAULT NULL,
+  `StorageLocation` VARCHAR(255) DEFAULT NULL,
+  `Location` VARCHAR(255) DEFAULT NULL,
+  `EvidenceType` VARCHAR(100) DEFAULT NULL,
+  `Description` TEXT DEFAULT NULL,
+  FOREIGN KEY (`CaseID`) REFERENCES `cas_e`(`CaseID`) ON DELETE SET NULL
+);
+
+-- 3. Table for Suspects
+CREATE TABLE IF NOT EXISTS `Suspect` (
+  `SuspectID` VARCHAR(50) NOT NULL PRIMARY KEY,
+  `CaseID` VARCHAR(50) DEFAULT NULL,
+  `SuspectName` VARCHAR(255) DEFAULT NULL,
+  `Age` INT DEFAULT NULL,
+  `Gender` VARCHAR(50) DEFAULT NULL,
+  `Address` TEXT DEFAULT NULL,
+  FOREIGN KEY (`CaseID`) REFERENCES `cas_e`(`CaseID`) ON DELETE SET NULL
+);
+
+-- 4. Table for Witnesses
+CREATE TABLE IF NOT EXISTS `Witness` (
+  `WitnessID` VARCHAR(50) NOT NULL PRIMARY KEY,
+  `CaseID` VARCHAR(50) DEFAULT NULL,
+  `WitnessName` VARCHAR(255) DEFAULT NULL,
+  `ContactInfo` VARCHAR(255) DEFAULT NULL,
+  `Statement` TEXT DEFAULT NULL,
+  FOREIGN KEY (`CaseID`) REFERENCES `cas_e`(`CaseID`) ON DELETE SET NULL
+);
+
+-- 5. Table for Evidence Analysis
+CREATE TABLE IF NOT EXISTS `EvidenceAnalysis` (
+  `AnalysisID` VARCHAR(50) NOT NULL PRIMARY KEY,
+  `EvidenceID` VARCHAR(50) DEFAULT NULL,
+  `AnalysisDetails` TEXT DEFAULT NULL,
+  `AnalyzedBy` VARCHAR(255) DEFAULT NULL,
+  `DateAnalyzed` DATE DEFAULT NULL,
+  `Result` TEXT DEFAULT NULL,
+  FOREIGN KEY (`EvidenceID`) REFERENCES `Evidence`(`EvidenceID`) ON DELETE CASCADE
+);
